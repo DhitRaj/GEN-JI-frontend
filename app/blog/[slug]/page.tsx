@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Navbar from '../../../components/Navbar';
+import SiteHeader from '../../../components/SiteHeader';
 import Footer from '../../../components/Footer';
 import { blogPosts, getBlogPostBySlug } from '../../../lib/blogPosts';
 
@@ -46,13 +46,13 @@ export function generateMetadata({ params }: BlogPostPageProps): Metadata {
       url: `${siteUrl}/blog/${post.slug}`,
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt ?? post.publishedAt,
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: post.title }],
+      images: [{ url: '/images/ld-code.webp', width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.excerpt,
-      images: ['/og-image.png'],
+      images: ['/images/ld-code.webp'],
     },
   };
 }
@@ -88,43 +88,48 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen bg-white text-[#121211]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
-      <Navbar />
+      <SiteHeader />
 
-      <article className="py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
+      <main className="editorial-wrap pt-8 pb-16">
+        <article className="mx-auto max-w-4xl">
           <Link
             href="/blog"
-            className="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-700"
+            className="editorial-pill mb-6 inline-flex"
           >
-            Back to blog
+            <span>← Back to Insights</span>
           </Link>
 
-          <header className="mt-6">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-blue-600">
-              {post.category} | {post.readTime}
+          <header className="border-b border-[#e5e3de] pb-8">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#f36a21]">
+              {post.category} · {post.readTime}
             </p>
-            <h1 className="mt-3 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
+            <h1 className="font-display mt-3 text-[clamp(30px,4.5vw,56px)] font-medium leading-[1.02] tracking-[-0.05em] text-[#121211]">
               {post.title}
             </h1>
-            <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">{post.excerpt}</p>
-            <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-4 text-base leading-relaxed text-[#484744] md:text-lg">
+              {post.excerpt}
+            </p>
+            <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-[#6a6965]">
               Published on {new Date(post.publishedAt).toLocaleDateString('en-IN')}
             </p>
           </header>
 
-          <div className="mt-10 space-y-8">
+          <div className="mt-8 space-y-6">
             {post.sections.map((section) => (
-              <section key={section.heading} className="card">
-                <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">
+              <section
+                key={section.heading}
+                className="rounded-[14px] border border-[#dcd9d3] bg-white p-6 md:p-8"
+              >
+                <h2 className="font-display text-2xl font-medium tracking-[-0.03em] text-[#121211]">
                   {section.heading}
                 </h2>
-                <div className="mt-4 space-y-4 text-slate-700 dark:text-slate-300 leading-7">
+                <div className="mt-4 space-y-4 text-[15px] leading-7 text-[#484744]">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -133,26 +138,34 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             ))}
           </div>
 
-          <section className="card mt-10">
-            <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">
+          <section className="editorial-dark-band mt-10 px-6 py-8 pb-12 md:px-10">
+            <span className="editorial-eyebrow !text-[#f36a21]">Next Step</span>
+            <h2 className="font-display mt-2 text-3xl font-medium tracking-[-0.04em] text-white">
               Need help implementing this?
             </h2>
-            <p className="mt-3 text-slate-700 dark:text-slate-300">
-              Gen-Ji can help you plan, build, and ship production-ready web products faster.
+            <p className="mt-3 max-w-xl text-sm text-[#bcbab6]">
+              Gen-Ji can help you plan, design, and ship production-ready web
+              products faster.
             </p>
-            <div className="mt-6 flex gap-3 flex-wrap">
-              <Link href="/services" className="btn btn-secondary">
-                View Services
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/contact" className="editorial-pill group">
+                <span>Get a Free Consultation</span>
+                <span className="editorial-arrow group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  ↗
+                </span>
               </Link>
-              <Link href="/contact" className="btn btn-primary">
-                Get a Free Consultation
+              <Link
+                href="/services"
+                className="inline-flex items-center rounded-full border border-[#444] px-5 py-2.5 text-xs font-bold text-white hover:border-white"
+              >
+                View Services
               </Link>
             </div>
           </section>
-        </div>
-      </article>
+        </article>
+      </main>
 
       <Footer />
-    </main>
+    </div>
   );
 }

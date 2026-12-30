@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -6,68 +6,104 @@ import { useState } from 'react';
 import { MdMenu, MdClose } from 'react-icons/md';
 
 const navItems = [
-  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: 'Work', href: '/projects' },
   { label: 'About', href: '/about' },
-  { label: 'Offer', href: '/services' },
-  { label: 'Case Studies', href: '/projects' },
   { label: 'Insights', href: '/blog' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Designs', href: '/designs' },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
-  const linkClass = (href: string) => {
-    const active = pathname === href;
-    return [
-      'rounded-lg px-3 py-2 text-sm transition-colors',
-      active ? 'btn-brand text-white' : 'text-brand-muted hover:bg-brand-surface-2',
-    ].join(' ');
-  };
-
   return (
-    <nav className="w-full">
-      <div className="flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="text-lg font-semibold text-brand">Gen-Ji</span>
-          <span className="text-xs text-brand-muted">Digital Studio</span>
+    <nav className="w-full" aria-label="Primary Navigation">
+      <div className="flex h-[74px] items-center justify-between gap-5">
+        <Link
+          href="/"
+          className="font-display text-[22px] font-extrabold tracking-[-0.05em] text-[#121211]"
+        >
+          Gen-Ji<span className="text-[#f36a21]">.dev</span>
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className={linkClass(item.href)}>
-              {item.label}
-            </Link>
-          ))}
-        </div>
+        <div className="flex items-center gap-6 md:gap-8">
+          <div className="hidden items-center gap-7 md:flex">
+            {navItems.map((item) => {
+              const active = pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href));
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`text-[13px] font-bold transition-colors ${
+                    active ? 'text-[#f36a21]' : 'text-[#121211] hover:text-[#f36a21]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
 
-        <button
-          onClick={() => setIsOpen((prev) => !prev)}
-          className="rounded-lg border border-brand bg-white/75 p-2 text-brand-muted lg:hidden"
-          aria-label="Toggle navigation"
-        >
-          {isOpen ? <MdClose size={20} /> : <MdMenu size={20} />}
-        </button>
+          <Link
+            href="/contact"
+            className="editorial-pill-black group hidden sm:inline-flex"
+          >
+            <span>Let&apos;s Talk</span>
+            <span className="editorial-arrow group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              ↗
+            </span>
+          </Link>
+
+          <button
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#c8c5c0] bg-white text-[#121211] md:hidden"
+            aria-label="Toggle navigation"
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <MdClose size={20} /> : <MdMenu size={20} />}
+          </button>
+        </div>
       </div>
 
       {isOpen && (
-        <div className="mt-2 rounded-xl border border-brand bg-white/75 p-2 shadow-sm lg:hidden">
-          {navItems.map((item) => (
+        <div className="mb-4 rounded-2xl border border-[#dcd9d3] bg-[#f7f6f3] p-4 md:hidden">
+          <div className="flex flex-col gap-1">
             <Link
-              key={item.href}
-              href={item.href}
+              href="/"
               onClick={() => setIsOpen(false)}
-              className="block rounded-lg px-3 py-2 text-sm text-brand-muted hover:bg-brand-surface-2"
+              className={`rounded-xl px-3 py-2.5 text-sm font-bold ${
+                pathname === '/' ? 'bg-[#111111] text-white' : 'text-[#121211] hover:bg-white'
+              }`}
             >
-              {item.label}
+              Home
             </Link>
-          ))}
+            {navItems.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className={`rounded-xl px-3 py-2.5 text-sm font-bold ${
+                    active ? 'bg-[#111111] text-white' : 'text-[#121211] hover:bg-white'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="mt-2 editorial-pill-black justify-between"
+            >
+              <span>Let&apos;s Talk</span>
+              <span className="editorial-arrow">↗</span>
+            </Link>
+          </div>
         </div>
       )}
     </nav>
   );
 }
-
-
-

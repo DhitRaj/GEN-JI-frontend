@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import Link from 'next/link';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
@@ -11,86 +11,77 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-brand bg-brand-surface py-16">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <h3 className="text-2xl font-semibold tracking-tight text-brand">Gen-Ji Digital Studio</h3>
-          <p className="mt-4 max-w-md text-brand-muted">
-            We build modern websites and software systems that look premium, perform fast, and convert better.
-          </p>
-          <div className="mt-6 flex gap-3">
-            {socialLinks.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={item.label}
-                className="rounded-lg border border-brand p-3 text-brand-muted transition hover:border-orange-300 hover:text-brand"
-              >
-                <item.icon size={18} />
-              </a>
-            ))}
+    <footer className="border-t border-[#e2dfda] bg-white pt-14 pb-10 text-[#121211]">
+      <div className="editorial-wrap">
+        <div className="grid gap-10 pb-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Link
+              href="/"
+              className="font-display text-2xl font-extrabold tracking-[-0.05em] text-[#121211]"
+            >
+              Gen-Ji<span className="text-[#f36a21]">.dev</span>
+            </Link>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#6a6965]">
+              Independent digital studio in Lucknow, India. We design and engineer websites, apps,
+              custom software, and SEO systems built to perform.
+            </p>
+            <div className="mt-6 flex items-center gap-2.5">
+              {socialLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#c8c5c0] text-[#121211] transition hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+                >
+                  <item.icon size={16} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="md:col-span-2">
+            <p className="editorial-eyebrow">Studio</p>
+            <ul className="mt-4 space-y-2.5 text-sm font-semibold">
+              <li><Link href="/about" className="hover:text-[#f36a21] transition-colors">About</Link></li>
+              <li><Link href="/services" className="hover:text-[#f36a21] transition-colors">Services</Link></li>
+              <li><Link href="/projects" className="hover:text-[#f36a21] transition-colors">Work</Link></li>
+              <li><Link href="/blog" className="hover:text-[#f36a21] transition-colors">Insights</Link></li>
+              <li><Link href="/contact" className="hover:text-[#f36a21] transition-colors">Contact</Link></li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <p className="editorial-eyebrow">Explore</p>
+            <ul className="mt-4 space-y-2.5 text-sm font-semibold">
+              <li><Link href="/designs" className="hover:text-[#f36a21] transition-colors">Design Gallery</Link></li>
+              <li><Link href="/features" className="hover:text-[#f36a21] transition-colors">Capabilities</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-[#f36a21] transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="hover:text-[#f36a21] transition-colors">Terms</Link></li>
+              <li><Link href="/refund-policy" className="hover:text-[#f36a21] transition-colors">Refund Policy</Link></li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <p className="editorial-eyebrow">Start a project</p>
+            <p className="mt-4 font-display text-xl font-medium tracking-[-0.03em] text-[#121211]">
+              Have something in mind? Let&apos;s build it right.
+            </p>
+            <Link href="/contact" className="editorial-pill-black group mt-5">
+              <span>Start Project</span>
+              <span className="editorial-arrow group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                ↗
+              </span>
+            </Link>
           </div>
         </div>
 
-        <div className="lg:col-span-2">
-          <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-muted">Pages</h4>
-          <ul className="mt-4 space-y-3 text-brand">
-            {[
-              { label: 'About', href: '/about' },
-              { label: 'Offer', href: '/services' },
-              { label: 'Case Studies', href: '/projects' },
-              { label: 'Insights', href: '/blog' },
-              { label: 'Contact', href: '/contact' },
-            ].map((item) => (
-              <li key={item.label}>
-                <Link href={item.href} className="hover:text-slate-900">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="flex flex-col justify-between gap-3 border-t border-[#e2dfda] pt-6 text-xs text-[#6a6965] sm:flex-row sm:items-center">
+          <span>&copy; {new Date().getFullYear()} Gen-Ji.dev · Independent Digital Studio</span>
+          <span>Lucknow, Uttar Pradesh · India</span>
         </div>
-
-        <div className="lg:col-span-2">
-          <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-muted">Expertise</h4>
-          <ul className="mt-4 space-y-3 text-brand">
-            {['Web Systems', 'Mobile Apps', 'Cloud Arch', 'Security'].map((item) => (
-              <li key={item}>
-                <Link href="/services" className="hover:text-slate-900">
-                  {item}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="lg:col-span-2">
-          <h4 className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-muted">Legal</h4>
-          <ul className="mt-4 space-y-3 text-brand">
-            <li><Link href="/privacy-policy" className="hover:text-slate-900">Privacy Policy</Link></li>
-            <li><Link href="/terms" className="hover:text-slate-900">Terms</Link></li>
-            <li><Link href="/refund-policy" className="hover:text-slate-900">Refund Policy</Link></li>
-          </ul>
-        </div>
-
-        <div className="lg:col-span-2">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-muted">Start Here</p>
-          <h4 className="mt-3 text-xl font-semibold text-brand">Need a high-converting website?</h4>
-          <Link
-            href="/contact"
-            className="mt-5 inline-flex w-full items-center justify-center rounded-xl btn-brand px-5 py-3 text-sm font-semibold text-white transition"
-          >
-            Contact Us
-          </Link>
-        </div>
-      </div>
-
-      <div className="mx-auto mt-10 max-w-7xl border-t border-brand px-6 pt-6 text-center text-xs uppercase tracking-[0.2em] text-brand-muted">
-        &copy; 2026 Gen-Ji Digital Studio
       </div>
     </footer>
   );
 }
-

@@ -1,6 +1,5 @@
-﻿import type { Metadata, Viewport } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { cn } from '@/lib/utils';
 
 const siteUrl = 'https://www.gen-ji.me';
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
@@ -8,19 +7,18 @@ const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  maximumScale: 5,
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: 'Gen-Ji Digital Studio',
   title: {
-    default: 'B2B SaaS Website Design Agency India | Gen-Ji Digital Studio',
+    default: 'Gen-Ji.dev | Creative Digital Studio — Websites, Apps, SEO & Software',
     template: '%s | Gen-Ji Digital Studio',
   },
   description:
-    'Gen-Ji Digital Studio designs demo-booking websites for B2B SaaS and AI founders with fixed-scope delivery, proof-first positioning, and transparent pricing.',
+    'Gen-Ji Digital Studio is an independent digital studio in Lucknow, India building conversion-focused websites, apps, custom software, and SEO systems.',
   keywords: [
     'gen-ji',
     'gen ji',
@@ -29,7 +27,7 @@ export const metadata: Metadata = {
     'B2B SaaS website design',
     'AI startup website agency',
     'conversion website agency India',
-    'homepage copywriting',
+    'Lucknow digital studio',
     'productized web design',
   ],
   authors: [{ name: 'Gen-Ji Team', url: siteUrl }],
@@ -57,25 +55,25 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: siteUrl,
     siteName: 'Gen-Ji Digital Studio',
-    title: 'B2B SaaS Website Design Agency India | Gen-Ji Digital Studio',
+    title: 'Gen-Ji.dev | Creative Digital Studio',
     description:
-      'Conversion-focused websites for B2B SaaS and AI founders with a clear offer, strong proof, and fixed delivery.',
+      'Independent digital studio in Lucknow, India building websites, mobile apps, custom software, and SEO growth systems.',
     images: [
       {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
+        url: '/images/founder-hero.jpg',
+        width: 864,
+        height: 1152,
         alt: 'Gen-Ji Digital Studio',
-        type: 'image/png',
+        type: 'image/jpeg',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'B2B SaaS Website Design Agency India | Gen-Ji Digital Studio',
+    title: 'Gen-Ji.dev | Creative Digital Studio',
     description:
-      'Build a proof-first, demo-booking website with Gen-Ji Digital Studio.',
-    images: ['/og-image.png'],
+      'We turn ambitious ideas into reliable digital products — websites, apps, SEO, and ongoing maintenance.',
+    images: ['/images/founder-hero.jpg'],
     creator: '@genji_studio',
   },
   alternates: {
@@ -95,15 +93,16 @@ export default function RootLayout({
     '@type': 'Organization',
     '@id': `${siteUrl}/#organization`,
     name: 'Gen-Ji Digital Studio',
-    alternateName: ['Gen Ji', 'Genji', 'GEN JI'],
+    alternateName: ['Gen Ji', 'Genji', 'GEN JI', 'Gen-Ji.dev'],
     url: siteUrl,
     logo: `${siteUrl}/logo.png`,
     description:
-      'Web studio focused on B2B SaaS and AI website strategy, conversion copy, and homepage design.',
+      'Independent digital studio in Lucknow, India building websites, apps, custom software, and SEO growth systems.',
     address: {
       '@type': 'PostalAddress',
+      addressLocality: 'Lucknow',
+      addressRegion: 'Uttar Pradesh',
       addressCountry: 'IN',
-      addressRegion: 'India',
     },
     sameAs: [
       'https://twitter.com/genji_studio',
@@ -118,68 +117,31 @@ export default function RootLayout({
     },
     areaServed: 'IN',
     serviceType: [
-      'B2B SaaS Website Strategy',
-      'Conversion Copywriting',
-      'Landing Page Design',
-      'Productized Web Design',
-      'Homepage Optimization',
+      'Website Development',
+      'App Development',
+      'UI/UX Design',
+      'SEO & Growth',
+      'Custom Software',
     ],
   };
 
-  const localBusinessSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': `${siteUrl}/#localbusiness`,
-    name: 'Gen-Ji Digital Studio',
-    alternateName: ['Gen Ji', 'Genji'],
-    description:
-      'Web development and custom software studio serving startups and businesses in India.',
-    url: siteUrl,
-    image: `${siteUrl}/og-image.png`,
-    priceRange: '$$',
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'IN',
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '18:00',
-    },
-  };
-
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${siteUrl}/#website`,
-    name: 'Gen-Ji Digital Studio',
-    alternateName: ['Gen Ji', 'Genji'],
-    url: siteUrl,
-    inLanguage: 'en-IN',
-  };
-
   return (
-    <html lang="en" className={cn('font-sans')}>
+    <html lang="en">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
       </head>
-      <body className="antialiased relative isolate overflow-x-hidden bg-brand text-brand">
+      <body className="relative isolate min-h-screen overflow-x-hidden bg-white text-[#121211] antialiased selection:bg-[#f36a21] selection:text-white">
         {children}
       </body>
     </html>
   );
 }
-
-

@@ -51,7 +51,7 @@ export const designService = {
    * Get preview image URL with fallback
    */
   getPreviewImageUrl: (design: Design): string => {
-    return design.previewImage || '/designs/placeholder.jpg';
+    return design.previewImage || '/designs/design1-thumb.jpg';
   },
 
   /**

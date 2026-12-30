@@ -1,35 +1,33 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import PremiumHomepage from '../components/home/PremiumHomepage';
 
 export const metadata: Metadata = {
-  title: 'B2B SaaS Website Design Agency India | Gen-Ji Digital Studio',
+  title: 'Gen-Ji.dev | Creative Digital Studio — Websites, Apps, SEO & Software',
   description:
-    'Gen-Ji Digital Studio builds demo-booking websites for B2B SaaS and AI founders. Productized sprint, fixed timeline, proof-first homepage, and transparent pricing.',
+    'Gen-Ji Digital Studio in Lucknow, India builds conversion-focused websites, mobile apps, custom software, and SEO growth systems.',
   keywords: [
     'gen ji',
     'gen-ji',
     'genji',
+    'creative digital studio Lucknow',
     'B2B SaaS website design',
     'AI startup website agency',
-    'conversion website agency',
-    'productized web design India',
-    'homepage copywriting',
+    'web development India',
+    'UI UX design studio',
   ],
   alternates: {
     canonical: 'https://www.gen-ji.me',
   },
   openGraph: {
-    title: 'B2B SaaS Website Design Agency India | Gen-Ji Digital Studio',
+    title: 'Gen-Ji.dev | Creative Digital Studio',
     description:
-      'Conversion-focused websites for B2B SaaS and AI founders. Fixed-scope sprint, transparent pricing, and proof-first positioning.',
+      'We turn ideas into reliable digital products — websites, apps, UI/UX, SEO, and ongoing technical support.',
     url: 'https://www.gen-ji.me',
     type: 'website',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Gen-Ji Digital Studio' }],
+    images: [{ url: '/images/founder-hero.jpg', width: 864, height: 1152, alt: 'Gen-Ji Digital Studio' }],
   },
 };
 
 export default function Home() {
   return <PremiumHomepage />;
 }
-
-

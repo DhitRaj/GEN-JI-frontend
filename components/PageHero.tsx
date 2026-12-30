@@ -17,43 +17,45 @@ type PageHeroProps = {
 
 export default function PageHero({ eyebrow, title, description, breadcrumbs }: PageHeroProps) {
   return (
-    <section className="pt-24 md:pt-28 pb-12 md:pb-16">
-      <div className="section-shell">
+    <section className="bg-dot-grid pt-10 pb-8 md:pt-14 md:pb-12">
+      <div className="editorial-wrap">
         <motion.div
-          className="glass-panel relative overflow-hidden rounded-3xl p-6 md:p-8"
-          initial={{ opacity: 0, y: 16 }}
+          className="border-b border-[#e5e3de] pb-10"
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.35 }}
         >
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.18),transparent_48%),radial-gradient(circle_at_left,rgba(14,165,233,0.12),transparent_42%)]" />
-          <div className="relative">
-            <span className="glass-chip inline-flex rounded-full border border-blue-200 bg-white/65 text-blue-700 px-4 py-1 text-xs font-semibold tracking-[0.18em] uppercase">
-              {eyebrow}
-            </span>
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#6a6965]"
+          >
+            {breadcrumbs.map((item, index) => {
+              const isLast = index === breadcrumbs.length - 1;
+              return (
+                <div key={item.label} className="flex items-center gap-2">
+                  {item.href && !isLast ? (
+                    <Link href={item.href} className="hover:text-[#f36a21] transition-colors">
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <span className={isLast ? 'text-[#121211] font-bold' : ''}>
+                      {item.label}
+                    </span>
+                  )}
+                  {!isLast && <span className="text-[#c8c5c0]">/</span>}
+                </div>
+              );
+            })}
+          </nav>
 
-            <h1 className="hero-text mt-6 max-w-4xl">{title}</h1>
-            <p className="hero-subtitle mt-5 max-w-3xl">{description}</p>
-
-            <nav className="mt-8 flex items-center gap-2 text-sm text-slate-500 flex-wrap">
-              {breadcrumbs.map((item, index) => {
-                const isLast = index === breadcrumbs.length - 1;
-                return (
-                  <div key={item.label} className="flex items-center gap-2">
-                    {item.href && !isLast ? (
-                      <Link href={item.href} className="hover:text-blue-600 transition">
-                        {item.label}
-                      </Link>
-                    ) : (
-                      <span className={isLast ? 'text-slate-900 font-semibold' : ''}>
-                        {item.label}
-                      </span>
-                    )}
-                    {!isLast && <span className="text-slate-300">/</span>}
-                  </div>
-                );
-              })}
-            </nav>
-          </div>
+          <span className="editorial-eyebrow block">{eyebrow}</span>
+          <h1 className="font-display mt-3 max-w-4xl text-[clamp(36px,5.2vw,72px)] font-medium leading-[0.96] tracking-[-0.06em] text-[#121211]">
+            <span className="mr-2 text-[#f36a21]">↗</span>
+            {title}
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#484744] md:text-lg">
+            {description}
+          </p>
         </motion.div>
       </div>
     </section>

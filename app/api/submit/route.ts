@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { APIResponse, DesignRequest } from '../../../src/types/design';
+import { API_BASE_URL } from '../../../lib/api';
 
-const BACKEND_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000').replace(/\/$/, '');
+const BACKEND_URL = API_BASE_URL;
 
 function formatRequirement(payload: any) {
   const lines = [
@@ -24,12 +25,18 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
-    if (!body.name || !body.email || !body.message || !body.designSlug) {
+    const name = String(body.name || '').trim().slice(0, 100);
+    const email = String(body.email || '').trim().slice(0, 120);
+    const message = String(body.message || '').trim().slice(0, 2000);
+    const designSlug = String(body.designSlug || '').trim().slice(0, 100);
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!name || name.length < 2 || !emailRegex.test(email) || message.length < 10 || !designSlug) {
       return NextResponse.json(
         {
           success: false,
-          message: 'Missing required fields',
-          error: 'name, email, message, and designSlug are required',
+          message: 'Please provide a valid name (min 2 chars), email, and message (min 10 chars).',
+          error: 'Invalid input fields',
         } as APIResponse,
         { status: 400 }
       );
@@ -39,9 +46,9 @@ export async function POST(request: NextRequest) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        name: body.name,
-        email: body.email,
-        requirement: formatRequirement(body),
+        name,
+        email,
+        requirement: formatRequirement({ ...body, name, email, message, designSlug }),
       }),
     });
 
@@ -76,12 +83,12 @@ export async function POST(request: NextRequest) {
       } as APIResponse<DesignRequest>,
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch {
     return NextResponse.json(
       {
         success: false,
         message: 'An error occurred while processing your request',
-        error: error?.message || 'Unknown error',
+        error: 'Internal server error',
       } as APIResponse,
       { status: 500 }
     );

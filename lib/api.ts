@@ -1,21 +1,12 @@
-import axios from 'axios';
+export const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_URL || 'https://gen-ji-backend.onrender.com'
+).replace(/\/$/, '');
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
-
-const api = axios.create({
-  baseURL: API_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
-
-// Add token to requests
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('adminToken');
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+export function extractApiError(error: unknown, fallback = 'Request failed. Please try again.'): string {
+  if (typeof error === 'object' && error !== null && 'response' in error) {
+    const resp = (error as { response?: { data?: { error?: string; message?: string } } }).response;
+    if (resp?.data?.error) return resp.data.error;
+    if (resp?.data?.message) return resp.data.message;
   }
-  return config;
-});
-
-export default api;
+  return fallback;
+}

@@ -1,7 +1,8 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import axios from 'axios';
+import { API_BASE_URL, extractApiError } from '../../lib/api';
 
 type ClientFormData = {
   name: string;
@@ -19,8 +20,11 @@ export default function ClientForm() {
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -30,110 +34,159 @@ export default function ClientForm() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMessage('');
 
     try {
-      await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/api/clients/submit`, formData);
+      await axios.post(`${API_BASE_URL}/api/clients/submit`, {
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        requirement: formData.requirement.trim(),
+      });
       setSubmitted(true);
       setFormData({ name: '', email: '', phone: '', requirement: '' });
-      setTimeout(() => setSubmitted(false), 3000);
-    } catch (error) {
-      console.error('Form submission failed:', error);
-      alert('Failed to submit form. Please try again.');
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch (err) {
+      setErrorMessage(
+        extractApiError(
+          err,
+          'Could not reach server. Please email admin@gen-ji.me or message us on WhatsApp.'
+        )
+      );
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <section id="contact" className="py-2">
-      <div className="grid gap-6 lg:grid-cols-12">
-        <aside className="rounded-2xl border border-slate-200 bg-slate-50 p-6 lg:col-span-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Why clients choose us</p>
-          <h3 className="mt-3 text-2xl font-semibold text-slate-900">A smoother path from idea to delivery.</h3>
-          <ul className="mt-5 space-y-3 text-slate-700">
-            <li>Clear communication and weekly project updates.</li>
-            <li>Modern architecture designed for scale and speed.</li>
-            <li>Security-first delivery with production-ready standards.</li>
-          </ul>
-          <div className="mt-6 rounded-xl border border-slate-200 bg-white p-4">
-            <p className="text-sm font-medium text-slate-700">Average first response: under 24 hours</p>
-          </div>
-        </aside>
+    <div className="grid gap-6 lg:grid-cols-12">
+      <aside className="rounded-[14px] bg-[#f1f0ed] p-6 lg:col-span-4">
+        <p className="editorial-eyebrow">Why clients choose us</p>
+        <h3 className="font-display mt-3 text-2xl font-medium tracking-[-0.03em] text-[#121211]">
+          A smoother path from idea to delivery.
+        </h3>
+        <ul className="mt-5 space-y-3 text-sm text-[#484744]">
+          <li>
+            <span className="mr-1.5 font-bold text-[#f36a21]">↗</span>
+            Clear communication and weekly project updates.
+          </li>
+          <li>
+            <span className="mr-1.5 font-bold text-[#f36a21]">↗</span>
+            Modern architecture designed for scale and speed.
+          </li>
+          <li>
+            <span className="mr-1.5 font-bold text-[#f36a21]">↗</span>
+            Security-first delivery with production-ready standards.
+          </li>
+        </ul>
+        <div className="mt-6 rounded-[10px] border border-[#dcd9d3] bg-white p-4">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#121211]">
+            Average first response: under 24 hours
+          </p>
+        </div>
+      </aside>
 
-        <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Project brief</p>
-              <h3 className="mt-2 text-2xl font-semibold text-slate-900">Tell us what you want to build.</h3>
-            </div>
-            <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600">
-              Fast response, clear estimate
-            </span>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">Name</label>
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-slate-500"
-                placeholder="Your name"
-              />
-            </div>
-
-            <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">Email</label>
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-slate-500"
-                placeholder="you@company.com"
-              />
-            </div>
-          </div>
-
+      <form
+        onSubmit={handleSubmit}
+        className="space-y-5 rounded-[14px] bg-[#121211] p-6 text-white lg:col-span-8"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">Phone (optional)</label>
+            <p className="editorial-eyebrow !text-[#bcbab6]">Project brief</p>
+            <h3 className="font-display mt-1.5 text-2xl font-medium text-white">
+              Tell us what you want to build.
+            </h3>
+          </div>
+          <span className="rounded-full border border-[#444] px-3 py-1 text-xs font-semibold text-[#bcbab6]">
+            Fast response, clear estimate
+          </span>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <div>
+            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#bcbab6]">
+              Name
+            </label>
             <input
-              type="tel"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-slate-500"
-              placeholder="Your phone number"
-            />
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">Project requirement</label>
-            <textarea
-              name="requirement"
-              value={formData.requirement}
+              type="text"
+              name="name"
+              value={formData.name}
               onChange={handleChange}
               required
-              rows={6}
-              className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-slate-500"
-              placeholder="Describe scope, timeline, and expected outcome..."
+              minLength={2}
+              maxLength={80}
+              className="w-full rounded-[7px] border border-[#555] bg-[#232321] px-4 py-3 text-sm text-white placeholder:text-[#8c8a85]"
+              placeholder="Your name"
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={loading || submitted}
-            className="rounded-xl bg-slate-900 px-8 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {submitted ? 'Submitted Successfully' : loading ? 'Sending...' : 'Send Requirement'}
-          </button>
-        </form>
-      </div>
-    </section>
+          <div>
+            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#bcbab6]">
+              Email
+            </label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              className="w-full rounded-[7px] border border-[#555] bg-[#232321] px-4 py-3 text-sm text-white placeholder:text-[#8c8a85]"
+              placeholder="you@company.com"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#bcbab6]">
+            Phone (optional)
+          </label>
+          <input
+            type="tel"
+            name="phone"
+            value={formData.phone}
+            onChange={handleChange}
+            className="w-full rounded-[7px] border border-[#555] bg-[#232321] px-4 py-3 text-sm text-white placeholder:text-[#8c8a85]"
+            placeholder="Your phone number"
+          />
+        </div>
+
+        <div>
+          <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#bcbab6]">
+            Project requirement
+          </label>
+          <textarea
+            name="requirement"
+            value={formData.requirement}
+            onChange={handleChange}
+            required
+            minLength={10}
+            maxLength={2000}
+            rows={4}
+            className="w-full rounded-[7px] border border-[#555] bg-[#232321] px-4 py-3 text-sm text-white placeholder:text-[#8c8a85]"
+            placeholder="Describe your website, app, or custom software idea..."
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="flex w-full items-center justify-between rounded-full bg-[#f36a21] px-6 py-4 text-sm font-bold text-white transition hover:bg-[#d95814] disabled:opacity-60"
+        >
+          <span>{loading ? 'Submitting...' : 'Submit Project Brief'}</span>
+          <span>↗</span>
+        </button>
+
+        {submitted && (
+          <p className="text-sm font-medium text-[#7ee787]" aria-live="polite">
+            Thank you! Your project brief has been received.
+          </p>
+        )}
+        {errorMessage && (
+          <p className="text-sm font-medium text-[#ffb4a2]" aria-live="polite">
+            {errorMessage}
+          </p>
+        )}
+      </form>
+    </div>
   );
 }
-
