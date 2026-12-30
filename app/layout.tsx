@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 
 const siteUrl = 'https://www.gen-ji.me';
@@ -143,6 +144,7 @@ export default function RootLayout({
       <body className="relative isolate min-h-screen overflow-x-hidden bg-white text-[#121211] antialiased selection:bg-[#f36a21] selection:text-white">
         {children}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
