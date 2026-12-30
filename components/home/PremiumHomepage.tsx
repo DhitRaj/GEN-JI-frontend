@@ -6,6 +6,7 @@ import axios from 'axios';
 import SiteHeader from '../SiteHeader';
 import Footer from '../Footer';
 import { API_BASE_URL, extractApiError } from '../../lib/api';
+import { trackEvent } from '../VercelTelemetry';
 
 type Project = {
   _id: string;
@@ -118,6 +119,10 @@ export default function PremiumHomepage() {
         email: formState.email.trim(),
         phone: '',
         requirement: `[${formState.service}] ${formState.details.trim()}`,
+      });
+      trackEvent('Project Brief Submitted', {
+        service: formState.service || 'unspecified',
+        source: 'homepage',
       });
       setStatusMessage(
         'Enquiry received! Our studio team will get back to you within 24 hours.'
@@ -234,6 +239,8 @@ export default function PremiumHomepage() {
                 <img
                   src="/images/founder-hero.jpg"
                   alt="Dhiraj Yadav — Gen-Ji Digital Studio Founder"
+                  fetchPriority="high"
+                  decoding="async"
                   className="pointer-events-none absolute left-0 w-full max-w-none object-cover object-top"
                   style={{ top: '-51.515%', height: '151.515%' }}
                 />
@@ -244,6 +251,8 @@ export default function PremiumHomepage() {
                 src="/images/founder-hero-head.png"
                 alt=""
                 aria-hidden="true"
+                fetchPriority="high"
+                decoding="async"
                 className="pointer-events-none absolute inset-0 z-[2] h-full w-full object-cover object-top"
               />
             </div>
@@ -262,6 +271,7 @@ export default function PremiumHomepage() {
             <div className="font-supporting z-[3] hidden md:flex md:flex-col md:items-end md:gap-3 md:absolute md:bottom-12 md:right-[2%]">
               <Link
                 href="/contact"
+                onClick={() => trackEvent('Hero Start Project Click', { device: 'desktop' })}
                 className="editorial-pill-black group px-6 py-3 text-[13px]"
               >
                 <span>Start Project</span>
@@ -896,6 +906,7 @@ export default function PremiumHomepage() {
                   href={skTourLiveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('SK Tour Live Click', { source: 'homepage_footer' })}
                   className="editorial-pill-black group"
                 >
                   <span>Visit Live Site</span>

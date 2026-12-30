@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import axios from 'axios';
 import { API_BASE_URL, extractApiError } from '../../lib/api';
+import { trackEvent } from '../VercelTelemetry';
 
 type ClientFormData = {
   name: string;
@@ -43,6 +44,7 @@ export default function ClientForm() {
         phone: formData.phone.trim(),
         requirement: formData.requirement.trim(),
       });
+      trackEvent('Project Brief Submitted', { source: 'contact_page' });
       setSubmitted(true);
       setFormData({ name: '', email: '', phone: '', requirement: '' });
       setTimeout(() => setSubmitted(false), 5000);

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Footer from '../../components/Footer';
 import SiteHeader from '../../components/SiteHeader';
 import { API_BASE_URL } from '../../lib/api';
+import { trackEvent } from '../../components/VercelTelemetry';
 
 type Project = {
   _id: string;
@@ -382,7 +383,10 @@ export default function ProjectsPageClient() {
                       ) : (
                         <button
                           type="button"
-                          onClick={() => setActiveReelId(item.id)}
+                          onClick={() => {
+                            setActiveReelId(item.id);
+                            trackEvent('Motion Reel Played', { project: item.title });
+                          }}
                           className="group relative block w-full text-left"
                           aria-label={`Play ${item.title} motion reel`}
                         >
